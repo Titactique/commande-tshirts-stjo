@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Commande Tee-shirts — École Saint Joseph Pleumeur-Bodou</title>
+  <meta name="description" content="Commandez vos tee-shirts de l'école Saint Joseph de Pleumeur-Bodou en ligne." />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito', 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f0f4ff 0%, #fef3f0 50%, #f0fdf4 100%); min-height: 100vh; padding: 20px 16px; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 520px; margin: 0 auto; }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    .slide-in { animation: slideIn 0.3s ease-out; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 28px; }
+    .header-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: 0 4px 15px #00000010; margin-bottom: 12px; border: 3px solid #e0e7ff; font-size: 28px; }
+    .header h1 { font-family: 'Fredoka One', 'Nunito', sans-serif; font-size: 22px; color: #1e293b; letter-spacing: -0.5px; margin-bottom: 4px; }
+    .header p { color: #64748b; font-size: 14px; }
+
+    /* Cards */
+    .card { background: #fff; border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 12px #00000008; }
+    .card-title { font-size: 15px; font-weight: 800; color: #1e293b; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .step-badge { background: #6366f1; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+
+    /* Tshirt grid */
+    .tshirt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 24px; }
+    .tshirt-card { background: #fff; border-radius: 12px; padding: 12px 4px 8px; text-align: center; box-shadow: 0 2px 8px #00000008; border: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
+    .tshirt-card.active { transform: scale(1.03); }
+    .tshirt-card .label { font-size: 12px; font-weight: 700; color: #374151; margin-top: 4px; }
+    .tshirt-card .sub { font-size: 9px; color: #9ca3af; }
+
+    /* Prices bar */
+    .prices { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; padding: 14px 16px; }
+    .prices .price { text-align: center; }
+    .prices .amount { font-size: 20px; font-weight: 800; color: #1e293b; }
+    .prices .desc { font-size: 11px; color: #6b7280; font-weight: 600; }
+    .prices .sep { width: 1px; background: #e5e7eb; }
+
+    /* Form inputs */
+    .form-grid { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label.lbl { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+    input.inp, select.inp { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1.5px solid #d1d5db; font-size: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; font-family: inherit; background: #fff; }
+    input.inp:focus, select.inp:focus { border-color: #6366f1; box-shadow: 0 0 0 3px #6366f120; }
+    select.inp { cursor: pointer; appearance: auto; }
+
+    /* Button grids */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .size-qty { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+
+    .cat-btn, .color-btn { padding: 10px 8px; border-radius: 8px; border: 2px solid #e5e7eb; background: #fff; color: #374151; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    .cat-btn.active { border-color: #6366f1; background: #eef2ff; color: #4338ca; }
+    .cat-btn .sub { font-size: 11px; font-weight: 600; opacity: 0.6; }
+    .color-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 4px; }
+    .color-btn.active { background: #f8f8f8; }
+    .color-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #00000015; flex-shrink: 0; }
+    .color-btn span { font-size: 12px; font-weight: 600; color: #374151; }
+
+    /* Buttons */
+    .btn { width: 100%; padding: 12px 16px; border-radius: 10px; border: none; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; }
+    .btn-primary:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; padding: 16px; font-size: 16px; font-weight: 800; border-radius: 12px; box-shadow: 0 4px 15px #16a34a30; }
+    .btn-success:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; box-shadow: none; }
+    .btn-outline { background: #fff; color: #374151; border: 2px solid #e5e7eb; }
+    .btn-ghost { background: transparent; color: #6366f1; font-weight: 600; font-size: 13px; }
+    .btn-submit { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+    /* Order items */
+    .order-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border-radius: 10px; border: 1px solid #e5e7eb; }
+    .order-item .info { flex: 1; }
+    .order-item .title { font-weight: 600; font-size: 14px; color: #1f2937; }
+    .order-item .detail { font-size: 13px; color: #6b7280; }
+    .order-item .remove { background: none; border: none; cursor: pointer; font-size: 18px; color: #9ca3af; padding: 4px; border-radius: 6px; line-height: 1; transition: color 0.2s; }
+    .order-item .remove:hover { color: #ef4444; }
+
+    /* Total bar */
+    .total-bar { background: linear-gradient(135deg, #f8fafc, #f0f4ff); border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .total-bar .label { font-weight: 700; color: #374151; font-size: 14px; }
+    .total-bar .amount { font-family: 'Fredoka One', sans-serif; font-size: 24px; color: #1e293b; }
+    .total-bar-green { background: linear-gradient(135deg, #f0fdf4, #ecfdf5); border: 1px solid #bbf7d0; }
+    .total-bar-green .label { color: #166534; font-size: 15px; }
+    .total-bar-green .amount { color: #166534; font-size: 26px; }
+
+    /* Badge */
+    .count-badge { margin-left: auto; background: #f0fdf4; color: #16a34a; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+    /* Recap table */
+    .recap-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .recap-table th { text-align: left; padding: 6px 8px; font-weight: 700; color: #374151; border-bottom: 2px solid #e5e7eb; }
+    .recap-table th:nth-child(2), .recap-table th:nth-child(3) { text-align: center; }
+    .recap-table th:last-child { text-align: right; }
+    .recap-table td { padding: 8px; border-bottom: 1px solid #f3f4f6; }
+    .recap-table .art { display: flex; align-items: center; gap: 8px; }
+    .recap-table .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #00000015; flex-shrink: 0; }
+    .recap-table td:nth-child(2), .recap-table td:nth-child(3) { text-align: center; }
+    .recap-table td:last-child { text-align: right; font-weight: 600; }
+
+    /* Info box */
+    .info-box { background: #f8fafc; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+    .info-box .section-label { font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .info-box .content { font-size: 14px; color: #1f2937; line-height: 1.6; }
+
+    /* Error */
+    .error-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; color: #dc2626; font-size: 13px; font-weight: 600; }
+    .error-hint { text-align: center; color: #ef4444; font-size: 12px; font-weight: 600; }
+
+    /* Success */
+    .success { text-align: center; padding: 40px 20px; }
+    .success .icon { font-size: 56px; margin-bottom: 16px; }
+    .success h2 { font-family: 'Fredoka One', sans-serif; font-size: 22px; color: #166534; margin-bottom: 8px; }
+    .success p { color: #64748b; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+    .success .order-id { background: #f8fafc; border-radius: 10px; padding: 12px 16px; font-size: 12px; color: #6b7280; margin-bottom: 24px; display: inline-block; }
+
+    /* Spinner */
+    .spinner { width: 18px; height: 18px; border: 3px solid #ffffff40; border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+    /* Footer */
+    .footer { text-align: center; padding: 24px 0 8px; color: #9ca3af; font-size: 11px; line-height: 1.6; }
+
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwCYlsR4SBZPBFuoTXpcIYOx2IY1TCbS4yTkI3EAUhktt879rU5N5mhzBjbWIu-NWyL/exec";
+
+const COLORS = [
+  { id:"rose", label:"Rose", hex:"#E8A0BF", logoWhite:false },
+  { id:"jaune", label:"Jaune", hex:"#F5D547", logoWhite:false },
+  { id:"rouge", label:"Rouge", hex:"#CC2936", logoWhite:true },
+  { id:"bleu", label:"Bleu", hex:"#1B4B8A", logoWhite:true },
+];
+
+const CATEGORIES = [
+  { id:"enfant", label:"Enfant", sizes:["1-2 ans","3-4 ans","5-6 ans","7-8 ans","9-11 ans","12-13 ans","14-15 ans"], price:6 },
+  { id:"femme", label:"Femme", sizes:["XS","S","M","L","XL","XXL"], price:9 },
+  { id:"homme", label:"Homme", sizes:["S","M","L","XL","XXL","3XL","4XL"], price:9 },
+];
+
+const CLASSES = ["TPS-PS","PS-MS","MS-GS","GS-CP","CP-CE1","CE1-CE2","CE2-CM1","CM1-CM2"];
+
+function TshirtSVG({ color, white, size=52 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+      <path d="M30 15 L15 25 L20 40 L30 35 L30 85 L70 85 L70 35 L80 40 L85 25 L70 15 L62 22 C58 27 42 27 38 22 Z" fill={color} stroke="#00000020" strokeWidth="1.5"/>
+      <circle cx="50" cy="32" r="7" fill={white?"#fff":"#E8A0BF"} opacity="0.85"/>
+      <text x="50" y="35" textAnchor="middle" fontSize="7" fontWeight="bold" fill={white?color:"#1a1a1a"} opacity="0.9">StJ</text>
+    </svg>
+  );
+}
+
+function App() {
+  const [items, setItems] = useState([]);
+  const [cat, setCat] = useState("enfant");
+  const [col, setCol] = useState("rose");
+  const [size, setSize] = useState("");
+  const [qty, setQty] = useState(1);
+  const [famille, setFamille] = useState("");
+  const [prenom, setPrenom] = useState("");
+  const [classe, setClasse] = useState("");
+  const [email, setEmail] = useState("");
+  const [tel, setTel] = useState("");
+  const [view, setView] = useState("form"); // form | recap | success
+  const [submitting, setSubmitting] = useState(false);
+  const [orderId, setOrderId] = useState("");
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const selCat = CATEGORIES.find(c => c.id === cat);
+  const total = items.reduce((s, it) => s + it.qty * CATEGORIES.find(c => c.id === it.cat).price, 0);
+  const totalQty = items.reduce((s, it) => s + it.qty, 0);
+  const canSubmit = famille && prenom && classe && email && items.length > 0;
+
+  function addItem() {
+    if (!size) return;
+    setItems([...items, { cat, col, size, qty }]);
+    setSize(""); setQty(1);
+  }
+
+  async function submitOrder() {
+    setSubmitting(true); setError("");
+    const payload = {
+      famille, prenom, classe, email, tel,
+      items: items.map(it => {
+        const c = CATEGORIES.find(x => x.id === it.cat);
+        const co = COLORS.find(x => x.id === it.col);
+        return { category:c.label, color:co.label, size:it.size, qty:it.qty, unitPrice:c.price };
+      })
+    };
+    try {
+      const res = await fetch(SCRIPT_URL, { method:"POST", body:JSON.stringify(payload) });
+      const r = await res.json();
+      if (r.success) { setOrderId(r.orderId); setView("success"); }
+      else setError("Erreur : " + (r.error || "inconnue"));
+    } catch(e) { setError("Connexion impossible. Vérifiez votre réseau."); }
+    setSubmitting(false);
+  }
+
+  function recapText() {
+    let t = `COMMANDE TEE-SHIRTS — ÉCOLE SAINT JOSEPH\n\nFamille : ${famille}\nEnfant(s) : ${prenom}\nClasse : ${classe}\nEmail : ${email}\n`;
+    if (tel) t += `Tél : ${tel}\n`;
+    t += `\n`;
+    items.forEach((it,i) => {
+      const c=CATEGORIES.find(x=>x.id===it.cat), co=COLORS.find(x=>x.id===it.col);
+      t += `${i+1}. ${c.label} ${co.label} | ${it.size} | x${it.qty} | ${it.qty*c.price}€\n`;
+    });
+    t += `\nTOTAL : ${totalQty} article(s) — ${total}€\n`;
+    return t;
+  }
+
+  async function copyRecap() {
+    try { await navigator.clipboard.writeText(recapText()); } catch { }
+    setCopied(true); setTimeout(()=>setCopied(false),2000);
+  }
+
+  function reset() {
+    setItems([]); setFamille(""); setPrenom(""); setClasse(""); setEmail(""); setTel("");
+    setView("form"); setOrderId(""); setError("");
+  }
+
+  // ==================== SUCCESS ====================
+  if (view === "success") return (
+    <div className="fade-in">
+      <div className="header">
+        <div className="header-icon">👕</div>
+        <h1>Tee-shirts École Saint Joseph</h1>
+        <p>Pleumeur-Bodou — Commande en ligne</p>
+      </div>
+      <div className="success">
+        <div className="icon">🎉</div>
+        <h2>Commande envoyée !</h2>
+        <p>Votre commande de <strong>{totalQty} article{totalQty>1?"s":""}</strong> pour un total de <strong>{total}€</strong> a bien été enregistrée.</p>
+        <div className="order-id">N° commande : <strong style={{color:"#374151"}}>{orderId}</strong></div>
+        <p style={{fontSize:13}}>Le paiement sera à effectuer lors de la remise des tee-shirts.</p>
+        <button className="btn btn-outline" onClick={reset}>Nouvelle commande</button>
+      </div>
+      <div className="footer">École Saint Joseph — 10 Hent Ar Gouent, 22560 Pleumeur-Bodou<br/>02.96.23.91.02 — ecolesaintjosephpleumeurbodou.fr</div>
+    </div>
+  );
+
+  // ==================== RECAP ====================
+  if (view === "recap") return (
+    <div className="fade-in">
+      <div className="header">
+        <div className="header-icon">👕</div>
+        <h1>Tee-shirts École Saint Joseph</h1>
+        <p>Pleumeur-Bodou — Commande en ligne</p>
+      </div>
+
+      <div className="card" style={{border:"2px solid #6366f120"}}>
+        <div style={{textAlign:"center",marginBottom:20}}>
+          <div style={{fontSize:36,marginBottom:8}}>📋</div>
+          <h2 style={{fontFamily:"'Fredoka One',sans-serif",fontSize:20,color:"#1e293b",margin:0}}>Vérifiez votre commande</h2>
+        </div>
+
+        <div className="info-box">
+          <div className="section-label">Famille</div>
+          <div className="content"><strong>{famille}</strong> — {prenom}<br/>Classe : {classe}<br/>{email}{tel?` — ${tel}`:""}</div>
+        </div>
+
+        <div style={{marginBottom:16}}>
+          <div className="section-label" style={{fontSize:12,fontWeight:700,color:"#6b7280",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:8}}>Articles</div>
+          <table className="recap-table">
+            <thead><tr><th>Article</th><th style={{textAlign:"center"}}>Taille</th><th style={{textAlign:"center"}}>Qté</th><th style={{textAlign:"right"}}>Prix</th></tr></thead>
+            <tbody>{items.map((it,i) => {
+              const c=CATEGORIES.find(x=>x.id===it.cat), co=COLORS.find(x=>x.id===it.col);
+              return <tr key={i}><td><div className="art"><div className="dot" style={{background:co.hex}}/>{c.label} {co.label}</div></td><td>{it.size}</td><td>{it.qty}</td><td>{it.qty*c.price}€</td></tr>;
+            })}</tbody>
+          </table>
+        </div>
+
+        <div className="total-bar total-bar-green">
+          <span className="label">Total</span>
+          <span className="amount">{total}€</span>
+        </div>
+      </div>
+
+      {error && <div className="error-box">⚠️ {error}</div>}
+
+      <div className="no-print" style={{display:"grid",gap:10}}>
+        <button className="btn btn-success btn-submit" onClick={submitOrder} disabled={submitting}>
+          {submitting && <div className="spinner"/>}
+          {submitting ? "Envoi en cours…" : "✓ Confirmer et envoyer"}
+        </button>
+        <button className="btn btn-outline" onClick={copyRecap}>{copied?"✓ Copié !":"📋 Copier le récapitulatif"}</button>
+        <button className="btn btn-ghost" onClick={()=>setView("form")}>← Modifier ma commande</button>
+      </div>
+
+      <div className="footer">École Saint Joseph — 10 Hent Ar Gouent, 22560 Pleumeur-Bodou<br/>02.96.23.91.02 — ecolesaintjosephpleumeurbodou.fr</div>
+    </div>
+  );
+
+  // ==================== FORM ====================
+  return (
+    <div className="fade-in">
+      <div className="header">
+        <div className="header-icon">👕</div>
+        <h1>Tee-shirts École Saint Joseph</h1>
+        <p>Pleumeur-Bodou — Commande en ligne</p>
+      </div>
+
+      {/* Showcase */}
+      <div className="tshirt-grid no-print">
+        {COLORS.map(c => (
+          <div key={c.id} className={`tshirt-card ${col===c.id?"active":""}`} style={{borderColor:col===c.id?c.hex:"transparent"}} onClick={()=>setCol(c.id)}>
+            <TshirtSVG color={c.hex} white={c.logoWhite} />
+            <div className="label">{c.label}</div>
+            {c.logoWhite && <div className="sub">logo blanc</div>}
+          </div>
+        ))}
+      </div>
+
+      <div className="card prices no-print">
+        <div className="price"><div className="amount">6€</div><div className="desc">Enfant</div></div>
+        <div className="sep"/>
+        <div className="price"><div className="amount">9€</div><div className="desc">Adulte (F/H)</div></div>
+      </div>
+
+      {/* Famille */}
+      <div className="card">
+        <div className="card-title"><span className="step-badge">1</span> Informations famille</div>
+        <div className="form-grid">
+          <div><label className="lbl">Nom de famille *</label><input className="inp" value={famille} onChange={e=>setFamille(e.target.value)} placeholder="Ex: Dupont"/></div>
+          <div><label className="lbl">Prénom(s) enfant(s) *</label><input className="inp" value={prenom} onChange={e=>setPrenom(e.target.value)} placeholder="Ex: Emma, Lucas"/></div>
+          <div className="form-row">
+            <div><label className="lbl">Classe *</label>
+              <select className="inp" value={classe} onChange={e=>setClasse(e.target.value)}>
+                <option value="">Choisir…</option>
+                {CLASSES.map(c=><option key={c}>{c}</option>)}
+              </select>
+            </div>
+            <div><label className="lbl">Téléphone</label><input className="inp" value={tel} onChange={e=>setTel(e.target.value)} placeholder="06..." type="tel"/></div>
+          </div>
+          <div><label className="lbl">Email *</label><input className="inp" value={email} onChange={e=>setEmail(e.target.value)} placeholder="votre@email.fr" type="email"/></div>
+        </div>
+      </div>
+
+      {/* Ajouter */}
+      <div className="card no-print">
+        <div className="card-title"><span className="step-badge">2</span> Ajouter un tee-shirt</div>
+        <div className="form-grid">
+          <div>
+            <label className="lbl">Catégorie</label>
+            <div className="cat-grid">
+              {CATEGORIES.map(c=>(
+                <button key={c.id} className={`cat-btn ${cat===c.id?"active":""}`} onClick={()=>{setCat(c.id);setSize("")}}>
+                  {c.label}<div className="sub">{c.price}€</div>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="lbl">Couleur</label>
+            <div className="color-grid">
+              {COLORS.map(c=>(
+                <button key={c.id} className={`color-btn ${col===c.id?"active":""}`} style={{borderColor:col===c.id?c.hex:"#e5e7eb"}} onClick={()=>setCol(c.id)}>
+                  <div className="color-dot" style={{background:c.hex}}/><span>{c.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="size-qty">
+            <div><label className="lbl">Taille</label>
+              <select className="inp" value={size} onChange={e=>setSize(e.target.value)}>
+                <option value="">Choisir…</option>
+                {selCat.sizes.map(s=><option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
+            <div><label className="lbl">Quantité</label>
+              <select className="inp" value={qty} onChange={e=>setQty(+e.target.value)}>
+                {[1,2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}
+              </select>
+            </div>
+          </div>
+          <button className="btn btn-primary" onClick={addItem} disabled={!size}>+ Ajouter au panier</button>
+        </div>
+      </div>
+
+      {/* Panier */}
+      {items.length > 0 && (
+        <div className="card slide-in">
+          <div className="card-title">
+            <span className="step-badge">3</span> Votre commande
+            <span className="count-badge">{totalQty} article{totalQty>1?"s":""}</span>
+          </div>
+          <div style={{display:"grid",gap:8,marginBottom:14}}>
+            {items.map((it,i) => {
+              const c=CATEGORIES.find(x=>x.id===it.cat), co=COLORS.find(x=>x.id===it.col);
+              return (
+                <div key={i} className="order-item">
+                  <TshirtSVG color={co.hex} white={co.logoWhite} size={40}/>
+                  <div className="info">
+                    <div className="title">{c.label} — {co.label} — {it.size}</div>
+                    <div className="detail">{it.qty}× {c.price}€ = {it.qty*c.price}€</div>
+                  </div>
+                  <button className="remove" onClick={()=>setItems(items.filter((_,idx)=>idx!==i))}>✕</button>
+                </div>
+              );
+            })}
+          </div>
+          <div className="total-bar">
+            <span className="label">Total à régler</span>
+            <span className="amount">{total}€</span>
+          </div>
+        </div>
+      )}
+
+      {items.length > 0 && (
+        <button className="btn btn-success no-print" onClick={()=>{if(canSubmit)setView("recap")}} disabled={!canSubmit} style={{marginBottom:16}}>
+          Vérifier ma commande →
+        </button>
+      )}
+      {items.length>0 && !canSubmit && <p className="error-hint">Remplissez tous les champs obligatoires (*)</p>}
+
+      <div className="footer">École Saint Joseph — 10 Hent Ar Gouent, 22560 Pleumeur-Bodou<br/>02.96.23.91.02 — ecolesaintjosephpleumeurbodou.fr</div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App />);
+</script>
+</body>
+</html>
